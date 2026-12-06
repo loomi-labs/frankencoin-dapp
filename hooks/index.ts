@@ -29,6 +29,7 @@ export * from "./useTheme";
 export * from "./useAmplifier";
 export * from "./useAmplifiedPositions";
 export * from "./useAmplifierOverviewStats";
+export * from "./useDexLiquidity";
 export * from "./useForexRate";
 export * from "./useMigrationTokenBalances";
 export * from "./useMigrationQuotes";
