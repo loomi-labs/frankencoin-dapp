@@ -1,5 +1,6 @@
 import Head from "next/head";
 import MypositionsTable from "@components/PageMypositions/MypositionsTable";
+import MyPositionsAmplifiedTable from "@components/PageMypositions/MyPositionsAmplifiedTable";
 import MyPositionsChallengesTable from "@components/PageMypositions/MyPositionsChallengesTable";
 import MyPositionsBidsTable from "@components/PageMypositions/MyPositionsBidsTable";
 import MyPortfolioTotalsCard from "@components/PageMypositions/MyPortfolioTotalsCard";
@@ -160,6 +161,16 @@ export default function Positions() {
 			<MyPortfolioTotalsCard account={portfolioAccount} />
 
 			<MyPortfolioHoldingsGrid account={portfolioAccount} />
+
+			{/* Section Amplified Positions */}
+			<AppTitle title="Amplified Positions">
+				<div className="text-text-secondary">
+					Your positions in the <AppLink className="" label="Uniswap Amplifiers" href="/amplifier" />. Open the amplifier to
+					manage them.
+				</div>
+			</AppTitle>
+
+			<MyPositionsAmplifiedTable />
 
 			{/* Section Personalized Notifications */}
 			<PersonalizedNotifications overwrite={account} />

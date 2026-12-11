@@ -27,6 +27,7 @@ export * from "./useBorrowPositions";
 export * from "./useAnalytics";
 export * from "./useTheme";
 export * from "./useAmplifier";
+export * from "./useAmplifierApproval";
 export * from "./useAmplifiedPositions";
 export * from "./useAmplifierOverviewStats";
 export * from "./useDexLiquidity";
