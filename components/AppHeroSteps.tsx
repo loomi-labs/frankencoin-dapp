@@ -13,6 +13,8 @@ interface Props {
 	steps: HeroStep[];
 	className?: string;
 	nested?: boolean;
+	/** "cards" is the row of boxed steps, "list" a compact vertical list, e.g. to show the progress of a flow */
+	variant?: "cards" | "list";
 }
 
 const CIRCLE_STYLE: Record<HeroStepState, string> = {
@@ -27,8 +29,34 @@ const CARD_STYLE: Record<HeroStepState, string> = {
 	upcoming: "border-card-input-border opacity-70",
 };
 
-export default function AppHeroSteps({ steps, className, nested = false }: Props) {
+export default function AppHeroSteps({ steps, className, nested = false, variant = "cards" }: Props) {
+	if (variant == "list") {
+		return (
+			<ol className={`flex flex-col gap-3 ${className ?? ""}`}>
+				{steps.map((step, i) => {
+					const state = step.state ?? "upcoming";
+					return (
+						<li key={i} className="flex items-center gap-3">
+							<div
+								className={`flex-shrink-0 w-6 h-6 rounded-full flex items-center justify-center text-sm font-bold ${
+									CIRCLE_STYLE[state]
+								} ${state == "current" ? "animate-pulse" : ""}`}
+							>
+								{step.icon}
+							</div>
+							<div className={`flex flex-col ${state == "upcoming" ? "opacity-60" : ""}`}>
+								<span className="font-bold text-text-primary">{step.title}</span>
+								<span className="text-xs text-text-secondary">{step.description}</span>
+							</div>
+						</li>
+					);
+				})}
+			</ol>
+		);
+	}
+
 	const cardClass = "flex flex-col gap-3 bg-card-body-primary rounded-card p-6 border shadow-card dark:shadow-none";
+
 	return (
 		<div className={`grid grid-cols-1 md:grid-cols-${steps.length} gap-4 ${className ?? ""}`}>
 			{steps.map((step, i) => {

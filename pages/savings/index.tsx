@@ -6,6 +6,7 @@ import { fetchLeadrate, fetchSavings } from "../../redux/slices/savings.slice";
 import { useConnection, useChainId } from "wagmi";
 import AppTitle from "@components/AppTitle";
 import SavingsOverviewCard from "@components/PageSavings/SavingsOverviewCard";
+import SavingsPreconnectCard from "@components/PageSavings/SavingsPreconnectCard";
 import AppLink from "@components/AppLink";
 import AppHeroSteps from "@components/AppHeroSteps";
 import ConnectWalletPrompt from "@components/ConnectWalletPrompt";
@@ -42,6 +43,8 @@ export default function SavingsPage() {
 
 	const queryChain: string = String(router.query.chain).toLowerCase();
 	const [targetChainName, setTargetChainName] = useState("");
+	// the amount in the deposit input, shown as projected earnings while no wallet is connected
+	const [previewAmount, setPreviewAmount] = useState(0n);
 
 	const totalBalance = useSelector((state: RootState) => state.savings.savingsInfo.totalBalance);
 	const savingsAddress = normalizeAddress(ADDRESS[mainnet.id].savingsReferral);
@@ -122,15 +125,19 @@ export default function SavingsPage() {
 			</AppTitle>
 
 			<section className="grid grid-cols-1 md:grid-cols-2 gap-4 mx-auto">
-				<SavingsOverviewCard
-					account={account}
-					accounts={accounts}
-					isLoading={isLoading}
-					updatedAt={updatedAt}
-					readOnly={isViewingOther}
-					selectedChainId={chainId}
-					onSelectChain={(id) => onChangeChain(getChain(id).name)}
-				/>
+				{account == zeroAddress ? (
+					<SavingsPreconnectCard rate={saveRate} amount={previewAmount} />
+				) : (
+					<SavingsOverviewCard
+						account={account}
+						accounts={accounts}
+						isLoading={isLoading}
+						updatedAt={updatedAt}
+						readOnly={isViewingOther}
+						selectedChainId={chainId}
+						onSelectChain={(id) => onChangeChain(getChain(id).name)}
+					/>
+				)}
 				<SavingsInteractionCard
 					savings={selectedSavings}
 					accounts={accounts}
@@ -139,6 +146,7 @@ export default function SavingsPage() {
 					isLoading={isLoading}
 					onChangeChain={onChangeChain}
 					onSuccess={onSuccess}
+					onAmountChange={setPreviewAmount}
 				/>
 			</section>
 
